@@ -405,6 +405,10 @@ A `Client` (and its underlying connection) is **not** safe to share across
 threads or fibers concurrently. Use one `Client` per thread/fiber, or guard
 access with your own mutex.
 
+The bundled type catalog (`Icinga2::API::TypeCatalog.default`) is the exception:
+it is frozen all the way down, so it can be shared between threads, and read
+from a non-main Ractor on Ruby >= 4.0.
+
 ## Development
 
 ```sh

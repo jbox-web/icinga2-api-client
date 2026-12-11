@@ -26,7 +26,7 @@ module Icinga2
       PRE   = nil
 
       # @return [String] e.g. "1.0.0"
-      STRING = [MAJOR, MINOR, TINY, PRE].compact.join('.')
+      STRING = [MAJOR, MINOR, TINY, PRE].compact.join('.').freeze
 
     end
 

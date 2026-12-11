@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `TypeCatalog.default`, `TypeCatalog::SNAPSHOT_PATH` and `VERSION::STRING` are
+  shareable: the bundled catalog can be read from a non-main Ractor (Ruby >= 4.0).
+  It is now built when `TypeCatalog` is loaded rather than on first call.
 - Eight object types the gem did not model: `Notification`, `User`,
   `UserGroup`, `TimePeriod`, `HostGroup`, `ServiceGroup`, `Dependency` and
   `ScheduledDowntime`, each with a collection on `Client` (`#notifications`,

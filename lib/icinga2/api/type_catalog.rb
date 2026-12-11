@@ -12,7 +12,7 @@ module Icinga2
     class TypeCatalog
 
       # @return [String] path of the snapshot shipped with the gem
-      SNAPSHOT_PATH = File.expand_path('../../../data/icinga2_types.json', __dir__)
+      SNAPSHOT_PATH = File.expand_path('../../../data/icinga2_types.json', __dir__).freeze
 
       # A reference from one object type to another, as declared by Icinga2
       # through the +ref_type+ / +navigation_name+ / +array_rank+ triplet.
@@ -121,13 +121,11 @@ module Icinga2
 
       class << self
 
-        # The catalog shipped with the gem. Loaded once per process, and frozen
-        # all the way down, so it is safe to share.
+        # The catalog shipped with the gem. Loaded once, when this class is, and
+        # frozen all the way down, so it is safe to share, across Ractors too.
         #
         # @return [TypeCatalog]
-        def default
-          @default ||= new(SNAPSHOT_PATH)
-        end
+        attr_reader :default
 
       end
 
@@ -177,6 +175,11 @@ module Icinga2
 
         string.split('_').map(&:capitalize).join
       end
+
+      # Built last, once the class can instantiate itself, rather than memoized
+      # on first call: a non-main Ractor cannot write a class-level instance
+      # variable, and can only read one whose value is shareable.
+      @default = Ractor.make_shareable(new(SNAPSHOT_PATH))
 
     end
   end
