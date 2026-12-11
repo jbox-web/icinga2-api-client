@@ -178,8 +178,9 @@ module Icinga2
 
       # Built last, once the class can instantiate itself, rather than memoized
       # on first call: a non-main Ractor cannot write a class-level instance
-      # variable, and can only read one whose value is shareable.
-      @default = Ractor.make_shareable(new(SNAPSHOT_PATH))
+      # variable, and can only read one whose value is shareable. JRuby and
+      # TruffleRuby have no Ractor, and nothing to share with.
+      @default = defined?(Ractor) ? Ractor.make_shareable(new(SNAPSHOT_PATH)) : new(SNAPSHOT_PATH)
 
     end
   end
